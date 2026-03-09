@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>في مَحَلِّ المَلابِس — Giyim Mağazasında</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c1:#FF6B6B;--c2:#FFD93D;--c3:#6BCB77;--c4:#4D96FF;--c5:#FF922B;
+  --c6:#CC5DE8;--c7:#20C997;--c8:#F06595;--c9:#74C0FC;--c10:#A9E34B;
+  --c11:#FF8787;--c12:#63E6BE;--c13:#FFA94D;--c14:#DA77F2;--c15:#4DABF7;
+  --c16:#69DB7C;--c17:#FF6B9D;--c18:#FFD43B;--c19:#38D9A9;--c20:#748FFC;
+  --dark:#0a0e1a;--dark2:#111827;--dark3:#1a2235;--card:#1e2d45;
+  --card2:#16213e;--border:#2a3f5f;--text:#e8f0fe;--sub:#94a3b8;
+  --gold:#ffd700;--seller:#4DABF7;--buyer:#FF922B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Naskh Arabic',serif;background:var(--dark);color:var(--text);direction:rtl;overflow-x:hidden}
+.en{font-family:'Poppins',sans-serif;direction:ltr}
+
+/* ANIMATIONS */
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes heroShimmer{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes bounceIn{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.05)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 5px currentColor}50%{box-shadow:0 0 20px currentColor,0 0 40px currentColor}}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+@keyframes flip3d{from{transform:perspective(600px) rotateY(0)}to{transform:perspective(600px) rotateY(180deg)}}
+@keyframes starPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+/* STARS */
+.stars-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) var(--dl,0s) infinite}
+
+/* HERO */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:4rem 2rem 6rem;overflow:hidden;z-index:1;background:linear-gradient(135deg,#0a0e1a 0%,#0d1b3e 40%,#1a0a2e 100%)}
+.hero-shimmer{position:absolute;width:600px;height:600px;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(77,150,255,.15),transparent,rgba(204,93,232,.1),transparent);animation:heroShimmer 8s linear infinite;pointer-events:none}
+.hero-icon{font-size:5rem;animation:float 3s ease-in-out infinite;display:block;margin-bottom:1.5rem;filter:drop-shadow(0 0 20px rgba(77,150,255,.6))}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:700;background:linear-gradient(135deg,#4DABF7,#CC5DE8,#FF922B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem;animation:fadeInUp .8s ease both}
+.hero .subtitle{font-family:'Poppins',sans-serif;font-size:clamp(.9rem,2vw,1.3rem);color:var(--sub);animation:fadeInUp .8s .3s ease both;margin-bottom:2rem}
+.hero-wave{position:absolute;bottom:0;left:0;right:0;height:80px;background:var(--dark);clip-path:ellipse(55% 100% at 50% 100%)}
+
+
+
+/* SECTIONS */
+.section{padding:4rem 1.5rem;max-width:1000px;margin:0 auto;position:relative;z-index:1}
+.sec-title{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;margin-bottom:2rem;display:flex;align-items:center;gap:.7rem}
+.sec-title .badge{font-size:.7rem;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,var(--c4),var(--c6));padding:.3rem .8rem;border-radius:20px;color:#fff;font-weight:600}
+
+/* DIALOGUE */
+.dialogue-wrap{display:flex;flex-direction:column;gap:1.2rem}
+.dline{animation:slideInRight .5s ease both;background:var(--card);border-radius:16px;padding:1.2rem 1.5rem;display:flex;align-items:flex-start;gap:1rem;box-shadow:0 4px 20px rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.05) inset;border-top:3px solid var(--lc,var(--c4));transition:transform .2s}
+.dline:hover{transform:translateY(-3px)}
+.avatar{width:48px;height:48px;min-width:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid rgba(255,255,255,.2);box-shadow:0 2px 12px rgba(0,0,0,.4);transition:transform .2s;flex-shrink:0}
+.dline:hover .avatar{transform:scale(1.1)}
+.speaker-name{font-size:.8rem;font-weight:700;margin-bottom:.4rem;font-family:'Poppins',sans-serif}
+.dline-content{flex:1;min-width:0}
+.colored-text{font-size:1.7rem;line-height:2.2;direction:rtl}
+.w{display:inline;border-radius:4px;padding:0 2px;cursor:default;transition:.15s;font-size:1.65rem}
+.w:hover{filter:brightness(1.3);transform:scale(1.05)}
+
+/* ANALYSIS */
+.analysis-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:.7rem}
+.sent-card{background:var(--card);border-radius:16px;padding:1.5rem;margin-bottom:1.2rem;border-top:3px solid var(--c4);box-shadow:0 4px 20px rgba(0,0,0,.3);animation:fadeInUp .5s ease both}
+.sent-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;gap:.7rem;flex-wrap:wrap}
+.sent-num{font-family:'Poppins',sans-serif;font-size:.75rem;font-weight:700;color:var(--c4);background:rgba(77,150,255,.15);padding:.2rem .6rem;border-radius:8px;flex-shrink:0}
+.sent-ar{font-size:1.45rem;line-height:2;direction:rtl;flex:1;text-align:right}
+.sent-tr{font-family:'Poppins',sans-serif;font-size:1rem;color:var(--sub);margin-top:.7rem;padding:.6rem;background:rgba(255,255,255,.04);border-radius:8px;border-right:3px solid var(--c6);overflow:hidden;transition:max-height .4s ease,opacity .4s ease;max-height:200px;opacity:1}
+.sent-tr.hidden{max-height:0;opacity:0;padding:0;margin:0}
+.words-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;direction:rtl;align-items:flex-start}
+.wbox{position:relative;padding:.5rem .9rem;border-radius:10px;font-size:1.15rem;cursor:default;transition:.2s;animation:popIn .3s ease both;font-weight:600;line-height:1.5}
+.wbox:hover{transform:translateY(-3px) scale(1.05);filter:brightness(1.2)}
+.wbox .tr{font-family:'Poppins',sans-serif;font-size:.72rem;color:rgba(0,0,0,.75);display:block;font-weight:600;margin-top:.2rem}
+.wbox.hidden-tr .tr{display:none}
+.wbox.hidden-tr::after{content:attr(data-tr);position:absolute;bottom:110%;right:50%;transform:translateX(50%);background:#1a2235;color:#e8f0fe;font-family:'Poppins',sans-serif;font-size:.75rem;padding:.35rem .7rem;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:.2s;z-index:50;border:1px solid var(--border);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.wbox.hidden-tr::before{content:'';position:absolute;bottom:calc(110% - 5px);right:50%;transform:translateX(50%);border:5px solid transparent;border-top-color:#1a2235;opacity:0;transition:.2s}
+.wbox.hidden-tr:hover::after,.wbox.hidden-tr:hover::before{opacity:1}
+.sent-btns{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn{font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:600;padding:.4rem .9rem;border-radius:20px;border:none;cursor:pointer;transition:.2s;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.3rem}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--c4),var(--c6));color:#fff;box-shadow:0 4px 15px rgba(77,150,255,.3)}
+.btn-primary:hover{box-shadow:0 6px 20px rgba(77,150,255,.5)}
+.btn-sm{font-size:.7rem;padding:.3rem .7rem}
+.btn-orange{background:linear-gradient(135deg,var(--c5),#ff6b6b);color:#fff;box-shadow:0 4px 15px rgba(255,146,43,.3)}
+.btn-green{background:linear-gradient(135deg,var(--c3),var(--c7));color:#111;box-shadow:0 4px 15px rgba(107,203,119,.3)}
+.btn-purple{background:linear-gradient(135deg,var(--c6),var(--c20));color:#fff}
+.btn-gold{background:linear-gradient(135deg,#ffd700,#ff922b);color:#111}
+.btn .ripple-circle{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);animation:ripple .6s linear;pointer-events:none}
+
+/* QA */
+.qa-card{background:var(--card);border-radius:16px;padding:1.5rem;margin-bottom:1rem;border-top:3px solid var(--c5);box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.qa-q{font-size:1.3rem;direction:rtl;margin-bottom:.7rem;line-height:1.9}
+.qa-tr{font-family:'Poppins',sans-serif;font-size:.95rem;color:#74C0FC;overflow:hidden;max-height:0;opacity:0;transition:.4s}
+.qa-tr.show{max-height:100px;opacity:1}
+.qa-ans{background:rgba(107,203,119,.1);border:1px solid rgba(107,203,119,.3);border-radius:10px;padding:.8rem;margin-top:.7rem;overflow:hidden;max-height:0;opacity:0;transition:.4s}
+.qa-ans.show{max-height:200px;opacity:1}
+
+/* GAMES */
+.games-section{background:var(--dark2)}
+.game-panel{background:var(--card2);border-radius:20px;margin-bottom:2.5rem;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.game-header{padding:1.2rem 1.5rem;display:flex;align-items:center;gap:.8rem;font-weight:700;font-size:1.1rem}
+.game-body{padding:1.5rem}
+
+/* MEMORY GAME */
+.memory-stats{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.progress-bar{flex:1;min-width:150px;background:rgba(255,255,255,.1);border-radius:20px;height:10px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--c3),var(--c7));border-radius:20px;transition:width .5s ease}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.8rem}
+.mem-card{height:90px;perspective:800px;cursor:pointer}
+.mem-card-inner{width:100%;height:100%;position:relative;transition:transform .6s;transform-style:preserve-3d}
+.mem-card.flipped .mem-card-inner{transform:rotateY(180deg)}
+.mem-face{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;font-weight:600;text-align:center;padding:.5rem;font-size:.85rem}
+.mem-front{background:linear-gradient(135deg,var(--c4),var(--c6));color:#fff;box-shadow:0 4px 15px rgba(77,150,255,.3)}
+.mem-back{background:linear-gradient(135deg,#1e2d45,#2a3f5f);color:var(--text);transform:rotateY(180deg);border:1px solid var(--border);font-family:'Poppins',sans-serif;font-size:.75rem;direction:ltr}
+.mem-ar{font-size:1rem;direction:rtl;font-family:'Noto Naskh Arabic',serif}
+.mem-card.mastered{opacity:.4;pointer-events:none;transform:scale(.9)}
+
+/* MATCH GAME */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;direction:ltr}
+.match-col{display:flex;flex-direction:column;gap:.6rem}
+.match-col:first-child{direction:rtl}
+.match-item{padding:.8rem 1rem;border-radius:12px;background:var(--card);border:2px solid var(--border);cursor:pointer;text-align:center;transition:.2s;font-size:1.1rem;user-select:none}
+.match-item:hover{border-color:var(--c4);background:rgba(77,150,255,.1)}
+.match-item.selected{border-color:var(--c4);background:rgba(77,150,255,.15);animation:pulseGlow .5s ease;box-shadow:0 0 15px rgba(77,150,255,.4)}
+.match-item.correct{border-color:var(--c3);background:rgba(107,203,119,.15);animation:bounceIn .4s ease;pointer-events:none}
+.match-item.wrong{animation:shake .3s ease}
+.match-score{display:flex;justify-content:center;gap:.3rem;font-size:1.5rem;margin-top:1rem}
+
+/* FILL GAME */
+.fill-q{background:var(--card);border-radius:14px;padding:1.3rem;margin-bottom:1rem;border-right:4px solid var(--c5)}
+.fill-q .q-text{font-size:1.3rem;direction:rtl;margin-bottom:.4rem}
+.fill-q .hint{font-family:'Poppins',sans-serif;font-size:.85rem;color:var(--sub);margin-bottom:.9rem}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.opt-btn{padding:.8rem;border-radius:10px;border:2px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer;font-size:1.1rem;direction:rtl;font-family:'Noto Naskh Arabic',serif;font-weight:500;transition:.2s}
+.opt-btn:hover{border-color:var(--c4);background:rgba(77,150,255,.1)}
+.opt-btn.correct{border-color:var(--c3);background:rgba(107,203,119,.2);color:#6BCB77}
+.opt-btn.wrong{border-color:var(--c1);background:rgba(255,107,107,.15);color:#FF6B6B;animation:shake .3s ease}
+.fill-score{text-align:center;padding:2rem;animation:bounceIn .5s ease}
+.fill-score .big-num{font-size:4rem;font-weight:700;background:linear-gradient(135deg,var(--c3),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* GRAMMAR SECTION */
+.gram-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.gram-tab{font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:600;padding:.45rem 1rem;border-radius:20px;border:2px solid var(--border);background:transparent;color:var(--sub);cursor:pointer;transition:.2s}
+.gram-tab.active{color:#fff;border-color:transparent}
+.gram-tab:hover{transform:translateY(-2px)}
+.gram-panels{}
+.gram-panel{display:none}
+.gram-panel.active{display:block;animation:fadeInUp .4s ease}
+.gram-card{background:var(--card);border-radius:16px;padding:1.4rem 1.6rem;margin-bottom:1rem;box-shadow:0 4px 20px rgba(0,0,0,.3);border-right:4px solid var(--gc,#4D96FF)}
+.gram-card-title{font-size:1rem;font-weight:700;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.gram-card-title .icon{font-size:1.3rem}
+.gram-ar{font-size:1.25rem;line-height:2;direction:rtl;margin-bottom:.5rem;color:var(--text)}
+.gram-tr{font-family:'Poppins',sans-serif;font-size:.85rem;color:var(--sub);direction:ltr;border-top:1px solid var(--border);padding-top:.5rem;margin-top:.5rem}
+.gram-example{background:rgba(255,255,255,.04);border-radius:10px;padding:.7rem 1rem;margin-top:.6rem;border-right:3px solid var(--gc,#4D96FF)}
+.gram-example .ar{font-size:1rem;direction:rtl;color:var(--c2)}
+.gram-example .tr{font-family:'Poppins',sans-serif;font-size:.8rem;color:var(--sub);margin-top:.2rem;direction:ltr}
+.gram-tag{display:inline-block;font-family:'Poppins',sans-serif;font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:8px;margin-left:.4rem;vertical-align:middle}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .match-grid{grid-template-columns:1fr 1fr}
+  .options{grid-template-columns:1fr}
+  .cards-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars-bg" id="starsBg"></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-shimmer"></div>
+  <span class="hero-icon">🧥</span>
+  <h1>في مَحَلِّ المَلابِس</h1>
+  <p class="subtitle en">Giyim Mağazasında • In the Clothing Store</p>
+  <div style="display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;animation:fadeInUp .8s .6s ease both">
+    <span style="background:rgba(77,150,255,.2);border:1px solid rgba(77,150,255,.4);padding:.4rem 1rem;border-radius:20px;font-size:.85rem">🇸🇦 عَرَبِيّ</span>
+    <span style="background:rgba(255,146,43,.2);border:1px solid rgba(255,146,43,.4);padding:.4rem 1rem;border-radius:20px;font-size:.85rem;font-family:Poppins,sans-serif">🇹🇷 Türkçe</span>
+  </div>
+  <div class="hero-wave"></div>
+</section>
+
+
+
+<!-- DIALOGUE -->
+<div id="dialogue" class="section">
+  <div class="sec-title">💬 الحِوار الكامل <span class="badge">النص المُشكَّل</span></div>
+  <div class="dialogue-wrap" id="dialogueWrap"></div>
+</div>
+
+<!-- ANALYSIS -->
+<div id="analysis" class="section">
+  <div class="sec-title">📖 تَحليل الجُمَل <span class="badge">كلمة بكلمة</span></div>
+  <div class="analysis-header">
+    <button class="btn btn-primary" onclick="toggleAllWords()">
+      <span id="allWordsLabel">إظهار الترجمات</span>
+    </button>
+  </div>
+  <div id="analysisWrap"></div>
+</div>
+
+<!-- Q&A -->
+<div id="qa" class="section">
+  <div class="sec-title">❓ الأسئِلة والأجوِبة <span class="badge">Sorular</span></div>
+  <div id="qaWrap"></div>
+</div>
+
+<!-- GRAMMAR ANALYSIS -->
+<div id="grammar" class="section">
+  <div class="sec-title">🔬 التَّحْلِيلُ اللُّغَوِيُّ وَالقَوَاعِدِيُّ <span class="badge">Dilbilgisi Analizi</span></div>
+  <div id="grammarWrap"></div>
+</div>
+
+<!-- GAMES -->
+<div class="games-section">
+<!-- GAME 1 -->
+<div id="game1" class="section">
+  <div class="sec-title">🃏 لُعبة البِطاقات <span class="badge">Hafıza Kartları</span></div>
+  <div class="game-panel">
+    <div class="game-header" style="background:linear-gradient(135deg,#1a2e4a,#2a1f4a)">
+      🃏 <span>بطاقات الذاكرة — Hafıza Kartları</span>
+    </div>
+    <div class="game-body">
+      <div class="memory-stats">
+        <span id="memRound" class="en" style="font-size:.85rem;color:var(--sub)">جولة 1</span>
+        <span id="memMastered" style="font-size:.85rem;color:var(--c3)">✓ 0 / 15</span>
+        <div class="progress-bar"><div class="progress-fill" id="memProgress" style="width:0%"></div></div>
+        <button class="btn btn-purple btn-sm" onclick="shuffleMem()">🔀 خلط</button>
+        <button class="btn btn-green btn-sm" onclick="resetMem()">↺ إعادة</button>
+      </div>
+      <div class="cards-grid" id="memGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME 2 -->
+<div id="game2" class="section" style="padding-top:0">
+  <div class="sec-title">🔗 وَصل الكَلِمات <span class="badge">Eşleştirme</span></div>
+  <div class="game-panel">
+    <div class="game-header" style="background:linear-gradient(135deg,#1a3a2e,#2a1f1a)">
+      🔗 <span>وصل الكلمات — Eşleştirme Oyunu</span>
+    </div>
+    <div class="game-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.7rem">
+        <span id="matchScore" style="font-size:.9rem;color:var(--sub)">الأخطاء: 0</span>
+        <button class="btn btn-orange btn-sm" onclick="newMatchRound()">🎲 جولة جديدة</button>
+      </div>
+      <div class="match-grid">
+        <div class="match-col" id="matchAr"></div>
+        <div class="match-col" id="matchTr"></div>
+      </div>
+      <div class="match-score" id="matchStars"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME 3 -->
+<div id="game3" class="section" style="padding-top:0">
+  <div class="sec-title">✍️ أكمِل الجُملة <span class="badge">Cümle Tamamlama</span></div>
+  <div class="game-panel">
+    <div class="game-header" style="background:linear-gradient(135deg,#3a1a1a,#1a1a3a)">
+      ✍️ <span>أكمل الجملة — Cümle Tamamlama</span>
+    </div>
+    <div class="game-body" id="fillBody"></div>
+  </div>
+</div>
+</div>
+
+<footer style="text-align:center;padding:2rem;color:var(--sub);font-family:Poppins,sans-serif;font-size:.8rem;border-top:1px solid var(--border)">
+  في مَحَلِّ المَلابِس • Giyim Mağazasında 🧥
+</footer>
+
+<script>
+// ===================== DATA =====================
+const COLORS = ['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)','var(--c8)','var(--c9)','var(--c10)','var(--c11)','var(--c12)','var(--c13)','var(--c14)','var(--c15)','var(--c16)','var(--c17)','var(--c18)','var(--c19)','var(--c20)'];
+let colorIdx=0;
+const getColor=()=>COLORS[colorIdx++%COLORS.length];
+
+const DIALOGUE=[
+  {speaker:'الْبَائِعُ',emoji:'🏪',role:'seller',lines:[
+    {ar:'أَهْلاً وَسَهْلاً! أَيُّ خِدْمَةٍ؟',tr:'Hoş geldiniz! Nasıl yardımcı olabilirim?'}
+  ]},
+  {speaker:'الْمُشْتَرِي',emoji:'🛍',role:'buyer',lines:[
+    {ar:'أُرِيدُ قُبَّعَةً شَتَوِيَّةً مِنْ فَضْلِكَ.',tr:'Lütfen bir kışlık şapka istiyorum.'}
+  ]},
+  {speaker:'الْبَائِعُ',emoji:'🏪',role:'seller',lines:[
+    {ar:'أَيَّ لَوْنٍ تُرِيدُ؟',tr:'Hangi rengi istiyorsunuz?'}
+  ]},
+  {speaker:'الْمُشْتَرِي',emoji:'🛍',role:'buyer',lines:[
+    {ar:'أُرِيدُ اللَّوْنَ الأَحْمَرَ. مَا ثَمَنُهَا؟',tr:'Kırmızı renk istiyorum. Fiyatı ne kadar?'}
+  ]},
+  {speaker:'الْبَائِعُ',emoji:'🏪',role:'seller',lines:[
+    {ar:'ثَمَنُهَا لِيرَتَانِ اثْنَتَانِ. هَلْ تُرِيدُ شَيْئًا آخَرَ؟',tr:'Fiyatı iki lira. Başka bir şey ister misiniz?'}
+  ]},
+  {speaker:'الْمُشْتَرِي',emoji:'🛍',role:'buyer',lines:[
+    {ar:'نَعَمْ، أُرِيدُ جِزْمَةً أَيْضًا.',tr:'Evet, bir çizme de istiyorum.'}
+  ]},
+  {speaker:'الْبَائِعُ',emoji:'🏪',role:'seller',lines:[
+    {ar:'تَفَضَّلْ، كَيْفَ هَذِهِ الْجِزْمَةُ؟',tr:'Buyurunuz, bu çizme nasıl?'}
+  ]},
+  {speaker:'الْمُشْتَرِي',emoji:'🛍',role:'buyer',lines:[
+    {ar:'هَذِهِ الْجِزْمَةُ جَمِيلَةٌ وَلَكِنَّهَا ثَقِيلَةٌ جِدًّا.',tr:'Bu çizme güzel ama çok ağır.'}
+  ]},
+  {speaker:'الْبَائِعُ',emoji:'🏪',role:'seller',lines:[
+    {ar:'إِذَنْ، تَفَضَّلْ، هَلْ تُعْجِبُكَ هَذِهِ الْجِزْمَةُ؟',tr:'O hâlde, buyurun, bu çizme hoşunuza gider mi?'}
+  ]},
+  {speaker:'الْمُشْتَرِي',emoji:'🛍',role:'buyer',lines:[
+    {ar:'نَعَمْ، هَذِهِ الْجِزْمَةُ خَفِيفَةٌ. وَمَا ثَمَنُهَا؟',tr:'Evet, bu çizme hafif. Fiyatı ne kadar?'}
+  ]},
+  {speaker:'الْبَائِعُ',emoji:'🏪',role:'seller',lines:[
+    {ar:'ثَمَنُهَا اثْنَتَا عَشْرَةَ لِيرَةً.',tr:'Fiyatı on iki lira.'}
+  ]},
+  {speaker:'الْمُشْتَرِي',emoji:'🛍',role:'buyer',lines:[
+    {ar:'تَفَضَّلْ، هَذَا هُوَ الْمَبْلَغُ.',tr:'Buyurunuz, işte para.'}
+  ]},
+  {speaker:'الْبَائِعُ',emoji:'🏪',role:'seller',lines:[
+    {ar:'شُكْرًا، إِلَى اللِّقَاءِ.',tr:'Teşekkürler, güle güle.'}
+  ]},
+];
+
+const SENTENCES=[
+  {ar:'أَهْلاً وَسَهْلاً! أَيُّ خِدْمَةٍ؟',tr:'Hoş geldiniz! Nasıl yardımcı olabilirim?',
+   words:[{a:'أَهْلاً',t:'Hoş geldiniz'},{a:'وَسَهْلاً',t:'Merhaba'},{a:'أَيُّ',t:'Hangi'},{a:'خِدْمَةٍ',t:'hizmet / yardım'}]},
+  {ar:'أُرِيدُ قُبَّعَةً شَتَوِيَّةً مِنْ فَضْلِكَ.',tr:'Lütfen bir kışlık şapka istiyorum.',
+   words:[{a:'أُرِيدُ',t:'istiyorum'},{a:'قُبَّعَةً',t:'şapka'},{a:'شَتَوِيَّةً',t:'kışlık'},{a:'مِنْ',t:'-den'},{a:'فَضْلِكَ',t:'lütfen'}]},
+  {ar:'أَيَّ لَوْنٍ تُرِيدُ؟',tr:'Hangi rengi istiyorsunuz?',
+   words:[{a:'أَيَّ',t:'hangi'},{a:'لَوْنٍ',t:'renk'},{a:'تُرِيدُ',t:'istiyorsunuz'}]},
+  {ar:'أُرِيدُ اللَّوْنَ الأَحْمَرَ. مَا ثَمَنُهَا؟',tr:'Kırmızı renk istiyorum. Fiyatı ne kadar?',
+   words:[{a:'أُرِيدُ',t:'istiyorum'},{a:'اللَّوْنَ',t:'rengi'},{a:'الأَحْمَرَ',t:'kırmızı'},{a:'مَا',t:'ne'},{a:'ثَمَنُهَا',t:'fiyatı'}]},
+  {ar:'ثَمَنُهَا لِيرَتَانِ اثْنَتَانِ.',tr:'Fiyatı iki lira.',
+   words:[{a:'ثَمَنُهَا',t:'fiyatı'},{a:'لِيرَتَانِ',t:'iki lira'},{a:'اثْنَتَانِ',t:'iki (tekrar)'}]},
+  {ar:'هَلْ تُرِيدُ شَيْئًا آخَرَ؟',tr:'Başka bir şey ister misiniz?',
+   words:[{a:'هَلْ',t:'mı/mi'},{a:'تُرِيدُ',t:'istiyorsunuz'},{a:'شَيْئًا',t:'bir şey'},{a:'آخَرَ',t:'başka'}]},
+  {ar:'نَعَمْ، أُرِيدُ جِزْمَةً أَيْضًا.',tr:'Evet, bir çizme de istiyorum.',
+   words:[{a:'نَعَمْ',t:'evet'},{a:'أُرِيدُ',t:'istiyorum'},{a:'جِزْمَةً',t:'çizme'},{a:'أَيْضًا',t:'de / da'}]},
+  {ar:'تَفَضَّلْ، كَيْفَ هَذِهِ الْجِزْمَةُ؟',tr:'Buyurunuz, bu çizme nasıl?',
+   words:[{a:'تَفَضَّلْ',t:'buyurunuz'},{a:'كَيْفَ',t:'nasıl'},{a:'هَذِهِ',t:'bu'},{a:'الْجِزْمَةُ',t:'çizme'}]},
+  {ar:'هَذِهِ الْجِزْمَةُ جَمِيلَةٌ وَلَكِنَّهَا ثَقِيلَةٌ جِدًّا.',tr:'Bu çizme güzel ama çok ağır.',
+   words:[{a:'هَذِهِ',t:'bu'},{a:'الْجِزْمَةُ',t:'çizme'},{a:'جَمِيلَةٌ',t:'güzel'},{a:'وَلَكِنَّهَا',t:'ama o'},{a:'ثَقِيلَةٌ',t:'ağır'},{a:'جِدًّا',t:'çok'}]},
+  {ar:'نَعَمْ، هَذِهِ الْجِزْمَةُ خَفِيفَةٌ.',tr:'Evet, bu çizme hafif.',
+   words:[{a:'نَعَمْ',t:'evet'},{a:'هَذِهِ',t:'bu'},{a:'الْجِزْمَةُ',t:'çizme'},{a:'خَفِيفَةٌ',t:'hafif'}]},
+  {ar:'ثَمَنُهَا اثْنَتَا عَشْرَةَ لِيرَةً.',tr:'Fiyatı on iki lira.',
+   words:[{a:'ثَمَنُهَا',t:'fiyatı'},{a:'اثْنَتَا',t:'iki'},{a:'عَشْرَةَ',t:'on'},{a:'لِيرَةً',t:'lira'}]},
+  {ar:'تَفَضَّلْ، هَذَا هُوَ الْمَبْلَغُ.',tr:'Buyurunuz, işte para.',
+   words:[{a:'تَفَضَّلْ',t:'buyurunuz'},{a:'هَذَا',t:'bu / işte'},{a:'هُوَ',t:'o'},{a:'الْمَبْلَغُ',t:'para / miktar'}]},
+  {ar:'شُكْرًا، إِلَى اللِّقَاءِ.',tr:'Teşekkürler, güle güle.',
+   words:[{a:'شُكْرًا',t:'teşekkürler'},{a:'إِلَى',t:'-e kadar'},{a:'اللِّقَاءِ',t:'görüşmek'}]},
+];
+
+const QA=[
+  {q:'ماذا يُريدُ المُشْتَري مِن البائِع؟',qtr:'Alıcı satıcıdan ne istiyor?',ans:'قُبَّعَةً شِتَوِيَّةً وَجِزْمَة.',anstr:'Kışlık şapka ve çizme.'},
+  {q:'هَل تُعْجِبُهُ الجِزْمَةُ الخَفِيفَة؟',qtr:'Hafif çizme hoşuna gidiyor mu?',ans:'نَعَم، تُعْجِبُه.',anstr:'Evet, hoşuna gidiyor.'},
+  {q:'ما لَوْنُ القُبَّعَة؟',qtr:'Şapkanın rengi ne?',ans:'أَحْمَر.',anstr:'Kırmızı.'},
+  {q:'ما ثَمَنُ الجِزْمَة؟',qtr:'Çizmenin fiyatı ne kadar?',ans:'اثْنَتا عَشْرَةَ لِيرَة.',anstr:'On iki lira.'},
+];
+
+const WORDBANK=[
+  {ar:'أَهْلاً',tr:'Hoş geldiniz'},{ar:'خِدْمَة',tr:'hizmet'},{ar:'قُبَّعَة',tr:'şapka'},
+  {ar:'شَتَوِيَّة',tr:'kışlık'},{ar:'لَوْن',tr:'renk'},{ar:'أَحْمَر',tr:'kırmızı'},
+  {ar:'ثَمَن',tr:'fiyat'},{ar:'لِيرَة',tr:'lira'},{ar:'شَيْء',tr:'şey'},
+  {ar:'آخَر',tr:'başka'},{ar:'جِزْمَة',tr:'çizme'},{ar:'أَيْضًا',tr:'de/da'},
+  {ar:'تَفَضَّل',tr:'buyurunuz'},{ar:'كَيْف',tr:'nasıl'},{ar:'جَمِيلَة',tr:'güzel'},
+  {ar:'ثَقِيلَة',tr:'ağır'},{ar:'جِدًّا',tr:'çok'},{ar:'خَفِيفَة',tr:'hafif'},
+  {ar:'مَبْلَغ',tr:'para'},{ar:'شُكْرًا',tr:'teşekkürler'},{ar:'لِقاء',tr:'buluşma'},
+  {ar:'نَعَم',tr:'evet'},{ar:'أُريدُ',tr:'istiyorum'},{ar:'هذِهِ',tr:'bu'},
+  {ar:'أَيّ',tr:'hangi'},{ar:'مِن',tr:'-den'},{ar:'فَضْلِك',tr:'lütfen'},
+  {ar:'إِذَن',tr:'o hâlde'},{ar:'اثْنَتان',tr:'iki'},{ar:'عَشْرَة',tr:'on'},
+];
+
+const FILL_BANK=[
+  {q:'أَهْلاً ___! أَيُّ خِدْمَة؟',blank:'وَسَهْلاً',hint:'Hoş geldiniz! Nasıl yardımcı olabilirim?',wrong:['وَشُكْرًا','وَأَيْضًا','وَلكِن']},
+  {q:'أُرِيدُ ___ شَتَوِيَّةً مِنْ فَضْلِكَ.',blank:'قُبَّعَةً',hint:'Lütfen kışlık bir ... istiyorum.',wrong:['جِزْمَةً','لِيرَةً','مَبْلَغًا']},
+  {q:'أَيَّ ___ تُرِيدُ؟',blank:'لَوْنٍ',hint:'Hangi ... istiyorsunuz?',wrong:['ثَمَنٍ','شَيْءٍ','جِزْمَةٍ']},
+  {q:'هذِهِ الجِزْمَةُ جَمِيلَةٌ وَلكِنَّها ___ جِدًّا.',blank:'ثَقِيلَةٌ',hint:'Bu çizme güzel ama çok ...',wrong:['خَفِيفَةٌ','جَمِيلَةٌ','كَبِيرَةٌ']},
+  {q:'نَعَم، هذِهِ الجِزْمَةُ ___.',blank:'خَفِيفَة',hint:'Evet, bu çizme ...',wrong:['ثَقِيلَة','جَمِيلَة','حَمْراء']},
+  {q:'ثَمَنُها ___ عَشْرَةَ لِيرَة.',blank:'اثْنَتا',hint:'Fiyatı ... on lira.',wrong:['ثَلاثَة','أَرْبَعَة','سَبْعَة']},
+  {q:'تَفَضَّل، ___ هُوَ المَبْلَغ.',blank:'هذا',hint:'Buyurunuz, işte ...',wrong:['ذاك','كَيْف','أَيُّ']},
+  {q:'___ ، إِلى اللِّقاء.',blank:'شُكْرًا',hint:'... güle güle.',wrong:['أَهْلاً','نَعَم','تَفَضَّل']},
+  {q:'هَل تُريدُ ___ آخَر؟',blank:'شَيْئًا',hint:'Başka bir ... ister misiniz?',wrong:['لَوْنًا','ثَمَنًا','مَبْلَغًا']},
+  {q:'أُريدُ ___ أَيْضًا.',blank:'جِزْمَةً',hint:'Bir ... de istiyorum.',wrong:['قُبَّعَةً','لِيرَةً','لَوْنًا']},
+];
+
+// ===================== GRAMMAR DATA =====================
+const GRAMMAR=[
+  {
+    id:'vocab',
+    label:'📚 المُفْرَدَات',
+    labelTr:'Kelimeler',
+    color:'#4D96FF',
+    items:[
+      {ar:'الْبَائِعُ — بَائِع',tr:'Satıcı — Tüccar',note_ar:'اسم فاعل من الفعل "بَاعَ" أي الذي يبيع',note_tr:'"Sattı" fiilinden türeyen isim — satan kişi',ex_ar:'',ex_tr:''},
+      {ar:'الْمُشْتَرِي — مُشْتَرٍ',tr:'Alıcı — Müşteri',note_ar:'اسم فاعل من "اشْتَرَى" أي الذي يشتري',note_tr:'"Satın aldı" fiilinden türeyen isim',ex_ar:'',ex_tr:''},
+      {ar:'الْقُبَّعَةُ',tr:'Şapka',note_ar:'اسم مؤنث — تأتي مع "هَذِهِ"',note_tr:'Dişil isim — "هَذِهِ" (bu) ile kullanılır',ex_ar:'هَذِهِ الْقُبَّعَةُ جَمِيلَةٌ.',ex_tr:'Bu şapka güzel.'},
+      {ar:'الْجِزْمَةُ',tr:'Çizme / Bot',note_ar:'اسم مؤنث — مفردها جِزْمَة، وجمعها جِزَم',note_tr:'Dişil isim — tekili جِزْمَة, çoğulu جِزَم',ex_ar:'هَذِهِ الْجِزْمَةُ خَفِيفَةٌ.',ex_tr:'Bu çizme hafif.'},
+      {ar:'الثَّمَنُ',tr:'Fiyat / Değer',note_ar:'مذكر — السؤال عنه: مَا ثَمَنُهُ / مَا ثَمَنُهَا؟',note_tr:'Eril — Sorusu: Fiyatı ne kadar?',ex_ar:'مَا ثَمَنُ الْقُبَّعَةِ؟',ex_tr:'Şapkanın fiyatı ne kadar?'},
+      {ar:'الْمَبْلَغُ',tr:'Miktar / Para',note_ar:'يُستخدم للإشارة إلى المبلغ المدفوع',note_tr:'Ödenen para miktarını ifade eder',ex_ar:'هَذَا هُوَ الْمَبْلَغُ.',ex_tr:'İşte para.'},
+    ]
+  },
+  {
+    id:'phrases',
+    label:'💬 الْعِبَارَات',
+    labelTr:'Kalıplar',
+    color:'#FF922B',
+    items:[
+      {ar:'أَهْلاً وَسَهْلاً!',tr:'Hoş geldiniz! / Buyurun!',note_ar:'تحية ترحيب عند استقبال الضيف أو الزبون',note_tr:'Müşteri veya misafir karşılamak için kullanılan nezaket ifadesi',ex_ar:'أَهْلاً وَسَهْلاً، كَيْفَ أَسَاعِدُكَ؟',ex_tr:'Buyurun, nasıl yardımcı olabilirim?'},
+      {ar:'مِنْ فَضْلِكَ / مِنْ فَضْلِكِ',tr:'Lütfen (erkek / kadın)',note_ar:'للمذكر: مِنْ فَضْلِكَ — للمؤنث: مِنْ فَضْلِكِ',note_tr:'Eril hitap: مِنْ فَضْلِكَ — Dişil hitap: مِنْ فَضْلِكِ',ex_ar:'أُرِيدُ قُبَّعَةً مِنْ فَضْلِكَ.',ex_tr:'Lütfen bir şapka istiyorum.'},
+      {ar:'تَفَضَّلْ / تَفَضَّلِي',tr:'Buyurun (erkek / kadın)',note_ar:'كلمة مهذبة لتقديم شيء أو دعوة شخص',note_tr:'Kibarca bir şey sunmak ya da davet etmek için kullanılır',ex_ar:'تَفَضَّلْ، هَذِهِ الْجِزْمَةُ.',ex_tr:'Buyurun, işte çizme.'},
+      {ar:'إِلَى اللِّقَاءِ!',tr:'Hoşça kalın / Güle güle!',note_ar:'تحية الوداع',note_tr:'Vedalaşma ifadesi',ex_ar:'شُكْرًا، إِلَى اللِّقَاءِ!',ex_tr:'Teşekkürler, güle güle!'},
+      {ar:'هَلْ تُرِيدُ...؟',tr:'... ister misiniz?',note_ar:'صيغة سؤال مهذب لعرض شيء على المخاطب',note_tr:'Kibarca bir şey teklif etmek için soru kalıbı',ex_ar:'هَلْ تُرِيدُ شَيْئًا آخَرَ؟',ex_tr:'Başka bir şey ister misiniz?'},
+    ]
+  },
+  {
+    id:'grammar',
+    label:'📐 الْقَوَاعِد',
+    labelTr:'Dilbilgisi',
+    color:'#CC5DE8',
+    items:[
+      {ar:'الاسْمُ الْمُذَكَّرُ وَالْمُؤَنَّثُ',tr:'Eril ve Dişil İsimler',note_ar:'الأسماء في العربية إما مذكر أو مؤنث. المؤنث غالبًا ينتهي بـ "ة". مثال: قُبَّعَة، جِزْمَة. المذكر: ثَمَن، لَوْن.',note_tr:'Arapçada isimler eril ya da dişildir. Dişil isimler çoğunlukla "ة" ile biter. Örnek: قُبَّعَة (şapka), جِزْمَة (çizme). Eril: ثَمَن (fiyat), لَوْن (renk).',ex_ar:'هَذِهِ الْقُبَّعَةُ (مؤنث) — هَذَا اللَّوْنُ (مذكر)',ex_tr:'هَذِهِ = bu (dişil) — هَذَا = bu (eril)'},
+      {ar:'صِيغَةُ الْمُثَنَّى',tr:'İkil (İkisini ifade eden çoğul)',note_ar:'للتعبير عن اثنين نضيف "انِ" أو "يْنِ". مثال: لِيرَة → لِيرَتَانِ (ليرتان)',note_tr:'İki şeyi ifade etmek için "انِ" veya "يْنِ" eklenir. Örnek: لِيرَة → لِيرَتَانِ (iki lira)',ex_ar:'ثَمَنُهَا لِيرَتَانِ اثْنَتَانِ.',ex_tr:'Fiyatı iki lira.'},
+      {ar:'أُرِيدُ + اسم منصوب',tr:'"İstiyorum" + nesne',note_ar:'الفعل "أُرِيدُ" يحتاج إلى مفعول به منصوب (منوّن بالفتحة أو الكسرة). مثال: أُرِيدُ قُبَّعَةً / جِزْمَةً',note_tr:'"أُرِيدُ" fiili akuzatif (mansub) nesne alır. Örnek: أُرِيدُ قُبَّعَةً — bir şapka istiyorum',ex_ar:'أُرِيدُ جِزْمَةً خَفِيفَةً.',ex_tr:'Hafif bir çizme istiyorum.'},
+      {ar:'الاسمُ + الصِّفَةُ',tr:'İsim + Sıfat Uyumu',note_ar:'الصفة في العربية تتبع الاسم وتطابقه في التذكير والتأنيث والنكرة والمعرفة. مثال: جِزْمَةٌ خَفِيفَةٌ / الْجِزْمَةُ الْخَفِيفَةُ',note_tr:'Sıfat, ismin ardından gelir ve eril-dişil ile belirsiz-belirli konularında onunla uyum sağlar.',ex_ar:'جِزْمَةٌ ثَقِيلَةٌ ← جِزْمَةٌ خَفِيفَةٌ',ex_tr:'ağır çizme ↔ hafif çizme'},
+      {ar:'هَذَا / هَذِهِ',tr:'"Bu" gösterme sıfatı',note_ar:'هَذَا للمذكر، هَذِهِ للمؤنث',note_tr:'هَذَا eril için, هَذِهِ dişil için kullanılır',ex_ar:'هَذَا الثَّمَنُ (مذكر) — هَذِهِ الْجِزْمَةُ (مؤنث)',ex_tr:'Bu fiyat (eril) — Bu çizme (dişil)'},
+    ]
+  },
+  {
+    id:'tips',
+    label:'💡 فَوَائِد',
+    labelTr:'İpuçları',
+    color:'#20C997',
+    items:[
+      {ar:'أَعْدَادُ الثَّمَنِ',tr:'Fiyat Sayıları',note_ar:'١ لِيرَة، ٢ لِيرَتَانِ، ٣-١٠ لِيرَات، ١١+ لِيرَةً — تذكر أن "اثْنَتَا عَشْرَةَ" تعني ١٢',note_tr:'1 lira, 2 lira (çift), 3-10 lira (çoğul), 11+ lira. "اثْنَتَا عَشْرَةَ" = on iki anlamına gelir.',ex_ar:'ثَمَنُهَا اثْنَتَا عَشْرَةَ لِيرَةً.',ex_tr:'Fiyatı on iki lira.'},
+      {ar:'الأَلْوَانُ الشَّائِعَة',tr:'Yaygın Renkler',note_ar:'أَحْمَرُ=أحمر، أَزْرَقُ=أزرق، أَخْضَرُ=أخضر، أَبْيَضُ=أبيض، أَسْوَدُ=أسود، أَصْفَرُ=أصفر',note_tr:'أَحْمَرُ=kırmızı، أَزْرَقُ=mavi، أَخْضَرُ=yeşil، أَبْيَضُ=beyaz، أَسْوَدُ=siyah، أَصْفَرُ=sarı',ex_ar:'أُرِيدُ اللَّوْنَ الأَزْرَقَ مِنْ فَضْلِكَ.',ex_tr:'Lütfen mavi renk istiyorum.'},
+      {ar:'وَلَكِنَّ / لَكِنْ — الاسْتِدْرَاك',tr:'"Ama" — Karşıtlık bağlacı',note_ar:'"وَلَكِنَّ" تدخل على الجملة الاسمية وتنصب اسمها. مثال: وَلَكِنَّهَا ثَقِيلَةٌ = لكنها ثقيلة',note_tr:'"وَلَكِنَّ" isim cümlesiyle kullanılır ve ismini akuzatif yapar. Örnek: لَكِنَّهَا ثَقِيلَةٌ = ama o ağır',ex_ar:'الْجِزْمَةُ جَمِيلَةٌ وَلَكِنَّهَا ثَقِيلَةٌ.',ex_tr:'Çizme güzel ama ağır.'},
+      {ar:'السُّؤَالُ بِـ "مَا"',tr:'"Mâ" ile Soru',note_ar:'"مَا" تُستخدم للسؤال عن الأشياء غير العاقلة. مَا ثَمَنُهَا؟ = ما هو ثمنها؟',note_tr:'"مَا" cansız şeyler hakkında soru sormak için kullanılır. مَا ثَمَنُهَا؟ = Fiyatı ne kadar?',ex_ar:'مَا لَوْنُ الْقُبَّعَةِ؟',ex_tr:'Şapkanın rengi ne?'},
+      {ar:'أَيْضًا / كَذَلِكَ',tr:'"De/Da" — Ayrıca',note_ar:'"أَيْضًا" تعني "كذلك / أيضاً" وتُضاف في آخر الجملة',note_tr:'"أَيْضًا" cümle sonuna eklenir ve "de/da, ayrıca" anlamına gelir',ex_ar:'أُرِيدُ جِزْمَةً أَيْضًا.',ex_tr:'Bir çizme de istiyorum.'},
+    ]
+  },
+  {
+    id:'shared',
+    label:'🔗 كَلِمَات مُشْتَرَكَة',
+    labelTr:'Ortak Kelimeler',
+    color:'#FFD93D',
+    items:[
+      {ar:'شُكْرًا — Şükran / Teşekkür',tr:'شُكْرًا في العربية → "teşekkür" في التركية مشتقة من نفس الجذر العربي "شُكْر"',note_ar:'كلمة "teşekkür" التركية مأخوذة مباشرة من العربية "شُكْر". النطق متشابه جداً!',note_tr:'"Teşekkür" kelimesi doğrudan Arapça "شُكْر" (şükür/minnet) kökünden gelmektedir.',ex_ar:'شُكْرًا → teşekkür ederim',ex_tr:'İkisi de "minnet/şükran" anlamına gelir'},
+      {ar:'ثَمَن — Taman / Bedava değil!',tr:'ثَمَن = fiyat/değer → Türkçede "bedava" kelimesinin zıttı olan kavram',note_ar:'"ثَمَن" بالعربية تعني القيمة والسعر. في التركية "bedava" تعني مجاناً (بدون ثمن)',note_tr:'"ثَمَن" Arapçada fiyat demektir. Türkçede "bedava" (بدون ثمن = بلا ثمن) kelimesinin içinde bu kök vardır.',ex_ar:'مَا ثَمَنُهَا؟ = Bedava değil, fiyatı ne?',ex_tr:'"Bedava" = "bi-dava" = bedelsiz, değersiz'},
+      {ar:'مَبْلَغ — Meblağ',tr:'مَبْلَغ بالعربية = meblağ بالتركية — نفس الكلمة تماماً!',note_ar:'هذه الكلمة دخلت التركية مباشرة من العربية ولا تزال تُستخدم بنفس المعنى',note_tr:'Bu kelime Türkçeye doğrudan Arapçadan girmiştir. Türkçede "meblağ" = para miktarı.',ex_ar:'هَذَا هُوَ الْمَبْلَغُ. = İşte meblağ.',ex_tr:'Aynı kelime, aynı anlam!'},
+      {ar:'لَوْن — Renk / Lavanta',tr:'لَوْن (لَوْن) → Türkçe "lavanta" rengindeki "lav" sesi benzer',note_ar:'"لَوْن" تعني لون/صبغة. كلمة "lacivert" التركية تعني اللازوردي وفيها أصل فارسي-عربي',note_tr:'"Lacivert" (laciverde/koyu mavi) kelimesi Arapça-Farsça "lâciverd" kökünden gelir. Renk = لَوْن.',ex_ar:'أَيَّ لَوْنٍ تُرِيدُ؟ — Hangi rengi istiyorsunuz?',ex_tr:'لَوْن → renk (kavramsal benzerlik)'},
+      {ar:'قُبَّعَة — Kalpak / Külah',tr:'قُبَّعَة (şapka) → Türkçede "kalpak" ve "külah" benzer kavramlar',note_ar:'"كُلَّاه" الفارسية-التركية تعني قبعة مخروطية، والقُبَّعة مفهوم مشترك في الثقافتين',note_tr:'"Külah" (sivri şapka) ve "kalpak" (şapka türü) Türkçede benzer kavramlar. قُبَّعَة = genel şapka.',ex_ar:'أُرِيدُ قُبَّعَةً شِتَوِيَّةً.',ex_tr:'Kışlık bir şapka istiyorum.'},
+      {ar:'خِدْمَة — Hizmet',tr:'خِدْمَة بالعربية = hizmet بالتركية — نفس الكلمة بنطق متقارب جداً!',note_ar:'كلمة "hizmet" التركية مأخوذة مباشرة من العربية "خِدْمَة". الخاء العربية أصبحت h في التركية',note_tr:'"Hizmet" kelimesi Arapça "خِدْمَة" kökünden gelir. Arapçadaki "خ" sesi Türkçede "h" olmuştur.',ex_ar:'أَيُّ خِدْمَةٍ؟ = Nasıl hizmet edebilirim?',ex_tr:'خ → h: خِدْمَة → hizmet'},
+      {ar:'لِقَاء — Lika / Buluşma',tr:'لِقَاء = buluşma/görüşme → Türkçe "likas" ve "likör" farklı, ama "randevu" karşılığı',note_ar:'"إِلَى اللِّقَاءِ" تعني "إلى أن نلتقي". في التركية يُقال "görüşmek üzere" بنفس المعنى',note_tr:'"إِلَى اللِّقَاءِ" = "görüşürüz/görüşmek üzere". Her iki dilde de vedalaşırken kullanılır.',ex_ar:'إِلَى اللِّقَاءِ! = Görüşmek üzere!',ex_tr:'Vedalaşma ifadesi olarak kullanılır'},
+      {ar:'اثْنَان / اثْنَتَان — İki',tr:'اثْنَان تعني اثنين — في التركية "iki" مختلفة لكن "ikinci" تذكر الثاني',note_ar:'الأعداد في العربية لها مذكر ومؤنث: اثْنَانِ (مذكر) / اثْنَتَانِ (مؤنث)',note_tr:'Arapçada sayıların eril ve dişil biçimleri vardır: اثْنَانِ (eril) / اثْنَتَانِ (dişil). Türkçede bu ayrım yoktur.',ex_ar:'لِيرَتَانِ اثْنَتَانِ (مؤنث لأن اللِّيرَة مؤنث)',ex_tr:'İki lira (dişil çünkü لِيرَة dişil isimdir)'},
+    ]
+  },
+];
+(()=>{
+  const wrap=document.getElementById('grammarWrap');
+  // Tabs
+  const tabsDiv=document.createElement('div');
+  tabsDiv.className='gram-tabs';
+  GRAMMAR.forEach((g,i)=>{
+    const btn=document.createElement('button');
+    btn.className='gram-tab'+(i===0?' active':'');
+    btn.textContent=`${g.label}`;
+    btn.style.setProperty('--gc',g.color);
+    if(i===0){btn.style.background=`linear-gradient(135deg,${g.color}bb,${g.color}88)`;btn.style.borderColor=g.color;}
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.gram-tab').forEach(b=>{b.classList.remove('active');b.style.background='transparent';b.style.color='var(--sub)';b.style.borderColor='var(--border)';});
+      document.querySelectorAll('.gram-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.style.background=`linear-gradient(135deg,${g.color}bb,${g.color}88)`;
+      btn.style.color='#fff';
+      btn.style.borderColor='transparent';
+      document.getElementById('gp-'+g.id).classList.add('active');
+    });
+    tabsDiv.appendChild(btn);
+  });
+  wrap.appendChild(tabsDiv);
+  // Panels
+  GRAMMAR.forEach((g,i)=>{
+    const panel=document.createElement('div');
+    panel.className='gram-panel'+(i===0?' active':'');
+    panel.id='gp-'+g.id;
+    g.items.forEach(item=>{
+      const card=document.createElement('div');
+      card.className='gram-card';
+      card.style.setProperty('--gc',g.color);
+      card.innerHTML=`
+        <div class="gram-ar">${item.ar}</div>
+        <div class="gram-tr">${item.tr}</div>
+        <div class="gram-ar" style="font-size:.95rem;color:${g.color};margin-top:.6rem">${item.note_ar}</div>
+        <div class="gram-tr" style="border-color:${g.color}55">${item.note_tr}</div>
+        ${item.ex_ar?`<div class="gram-example"><div class="ar">${item.ex_ar}</div><div class="tr">${item.ex_tr}</div></div>`:''}`;
+      panel.appendChild(card);
+    });
+    wrap.appendChild(panel);
+  });
+})();
+
+// ===================== STARS =====================
+(()=>{
+  const bg=document.getElementById('starsBg');
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');
+    const sz=Math.random()*3+1;
+    s.className='star';
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;--dl:${Math.random()*5}s`;
+    bg.appendChild(s);
+  }
+})();
+
+// ===================== RIPPLE =====================
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.btn');
+  if(!btn)return;
+  const r=document.createElement('span');
+  const d=Math.max(btn.offsetWidth,btn.offsetHeight);
+  const rect=btn.getBoundingClientRect();
+  r.className='ripple-circle';
+  r.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-rect.left-d/2}px;top:${e.clientY-rect.top-d/2}px`;
+  btn.appendChild(r);
+  setTimeout(()=>r.remove(),600);
+});
+
+// ===================== RENDER DIALOGUE =====================
+function colorWords(text){
+  return text.split(' ').map(w=>`<span class="w" style="color:${getColor()}">${w}</span>`).join(' ');
+}
+
+const wrap=document.getElementById('dialogueWrap');
+DIALOGUE.forEach(d=>{
+  const isSeller=d.role==='seller';
+  const lc=isSeller?'var(--seller)':'var(--buyer)';
+  d.lines.forEach(line=>{
+    const div=document.createElement('div');
+    div.className='dline';
+    div.style.setProperty('--lc',lc);
+    div.innerHTML=`
+      <div class="avatar" style="background:${isSeller?'linear-gradient(135deg,#1a3a5c,#2a5080)':'linear-gradient(135deg,#5c2a1a,#804020)'}">${d.emoji}</div>
+      <div class="dline-content">
+        <div class="speaker-name" style="color:${lc}">${d.speaker}</div>
+        <div class="colored-text" dir="rtl">${colorWords(line.ar)}</div>
+      </div>`;
+    wrap.appendChild(div);
+  });
+});
+
+// ===================== RENDER ANALYSIS =====================
+let allWordsHidden=true;
+const aWrap=document.getElementById('analysisWrap');
+const SENT_COLORS=['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#FF922B','#CC5DE8','#20C997','#F06595','#74C0FC','#A9E34B','#FF8787','#63E6BE','#FFA94D'];
+SENTENCES.forEach((s,i)=>{
+  const card=document.createElement('div');
+  card.className='sent-card';
+  card.style.animationDelay=`${i*.05}s`;
+  card.style.borderTopColor=SENT_COLORS[i%SENT_COLORS.length];
+  // assign per-word colors matching the wboxes below
+  const wordColors=s.words.map((_,j)=>COLORS[j%COLORS.length]);
+  const wboxes=s.words.map((w,j)=>{
+    const bg=wordColors[j];
+    return `<div class="wbox hidden-tr" style="background:${bg};color:rgba(0,0,0,.8)" data-tr="${w.t}"><span class="ar-word">${w.a}</span><span class="tr en">${w.t}</span></div>`;
+  }).join('');
+  // color each word in the sentence header with its matching wbox color
+  const sentWords=s.ar.split(' ');
+  const sentColored=sentWords.map((w,j)=>{
+    const col=wordColors[j]||SENT_COLORS[i%SENT_COLORS.length];
+    return `<span style="color:${col};font-size:1.45rem">${w}</span>`;
+  }).join(' ');
+  card.innerHTML=`
+    <div class="sent-top">
+      <span class="sent-num" style="background:${SENT_COLORS[i%SENT_COLORS.length]}22;color:${SENT_COLORS[i%SENT_COLORS.length]}">${i+1}</span>
+      <div class="sent-ar" dir="rtl">${sentColored}</div>
+    </div>
+    <div class="sent-tr hidden" id="str-${i}"><span class="en">🇹🇷 ${s.tr}</span></div>
+    <div class="words-row" id="wrow-${i}">${wboxes}</div>
+    <div class="sent-btns">
+      <button class="btn btn-sm btn-primary" onclick="toggleWords(${i})">👁 كلمة بكلمة</button>
+      <button class="btn btn-sm btn-purple" onclick="toggleTr(${i})">🌐 الترجمة</button>
+    </div>`;
+  aWrap.appendChild(card);
+});
+
+function toggleWords(i){
+  document.querySelectorAll(`#wrow-${i} .wbox`).forEach(b=>b.classList.toggle('hidden-tr'));
+}
+function toggleTr(i){
+  document.getElementById(`str-${i}`).classList.toggle('hidden');
+}
+function toggleAllWords(){
+  allWordsHidden=!allWordsHidden;
+  document.querySelectorAll('.wbox').forEach(b=>{
+    allWordsHidden?b.classList.add('hidden-tr'):b.classList.remove('hidden-tr');
+  });
+  document.getElementById('allWordsLabel').textContent=allWordsHidden?'إظهار الترجمات':'إخفاء الترجمات';
+}
+
+// ===================== RENDER QA =====================
+const qaWrap=document.getElementById('qaWrap');
+QA.forEach((q,i)=>{
+  const card=document.createElement('div');
+  card.className='qa-card';
+  card.innerHTML=`
+    <div class="qa-q" dir="rtl">❓ ${q.q}</div>
+    <div class="qa-tr en" id="qtr-${i}">🇹🇷 ${q.qtr}</div>
+    <div class="sent-btns" style="margin-bottom:.5rem">
+      <button class="btn btn-sm btn-primary" onclick="document.getElementById('qtr-${i}').classList.toggle('show')">🌐 ترجمة السؤال</button>
+      <button class="btn btn-sm btn-green" onclick="document.getElementById('qans-${i}').classList.toggle('show')">✅ الجواب</button>
+    </div>
+    <div class="qa-ans" id="qans-${i}">
+      <div dir="rtl" style="margin-bottom:.3rem">🟢 ${q.ans}</div>
+      <div class="en" style="font-size:.85rem;color:var(--c3)">🇹🇷 ${q.anstr}</div>
+    </div>`;
+  qaWrap.appendChild(card);
+});
+
+// ===================== MEMORY GAME =====================
+let memData=[...WORDBANK].slice(0,15);
+let memRound=1,memMastered=0,memTotal=memData.length;
+let memState=[];
+
+function initMem(){
+  memState=memData.map((w,i)=>({...w,id:i,flipped:false,mastered:false}));
+  shuffleMem();
+}
+function shuffleMem(){
+  memState=[...memState].sort(()=>Math.random()-.5);
+  renderMem();
+}
+function renderMem(){
+  const grid=document.getElementById('memGrid');
+  grid.innerHTML='';
+  const active=memState.filter(c=>!c.mastered);
+  const mastered=memState.filter(c=>c.mastered);
+  [...active,...mastered].forEach((c,idx)=>{
+    const card=document.createElement('div');
+    card.className='mem-card'+(c.mastered?' mastered':'')+(c.flipped?' flipped':'');
+    card.style.animationDelay=`${idx*.03}s`;
+    card.innerHTML=`<div class="mem-card-inner">
+      <div class="mem-face mem-front"><span class="mem-ar">${c.ar}</span></div>
+      <div class="mem-face mem-back">
+        <div style="text-align:center"><div class="mem-ar" style="font-size:.9rem;margin-bottom:.3rem">${c.ar}</div><div>${c.tr}</div></div>
+      </div>
+    </div>`;
+    card.addEventListener('click',()=>{
+      if(c.mastered)return;
+      c.flipped=!c.flipped;
+      renderMem();
+      if(c.flipped){
+        // show master button via timeout
+        setTimeout(()=>{
+          const cards=grid.querySelectorAll('.mem-card:not(.mastered)');
+          const idx2=[...memState.filter(x=>!x.mastered),...memState.filter(x=>x.mastered)].findIndex(x=>x.id===c.id);
+          const el=grid.children[idx2];
+          if(el&&c.flipped&&!c.mastered){
+            const btn=document.createElement('button');
+            btn.className='btn btn-green btn-sm';
+            btn.style.cssText='position:absolute;bottom:5px;right:5px;font-size:.6rem;z-index:10;padding:.2rem .5rem';
+            btn.textContent='✓ أتقنتها';
+            btn.onclick=(e)=>{e.stopPropagation();masterCard(c.id)};
+            el.style.position='relative';
+            el.appendChild(btn);
+          }
+        },400);
+      }
+    });
+    grid.appendChild(card);
+  });
+  // stats
+  const masCount=memState.filter(c=>c.mastered).length;
+  document.getElementById('memMastered').textContent=`✓ ${masCount} / ${memTotal}`;
+  document.getElementById('memRound').textContent=`جولة ${memRound}`;
+  const pct=(masCount/memTotal)*100;
+  document.getElementById('memProgress').style.width=pct+'%';
+  if(masCount===memTotal&&memTotal>0){
+    setTimeout(()=>{
+      memRound++;
+      memState.forEach(c=>{c.mastered=false;c.flipped=false;});
+      shuffleMem();
+    },1200);
+  }
+}
+function masterCard(id){
+  const c=memState.find(x=>x.id===id);
+  if(c){c.mastered=true;c.flipped=false;}
+  renderMem();
+}
+function resetMem(){
+  memRound=1;
+  memState.forEach(c=>{c.mastered=false;c.flipped=false;});
+  shuffleMem();
+}
+initMem();
+
+// ===================== MATCH GAME =====================
+let matchSelected=null,matchErrors=0,matchPairs=[];
+let matchArItems=[],matchTrItems=[];
+
+function newMatchRound(){
+  matchErrors=0;
+  matchSelected=null;
+  document.getElementById('matchStars').innerHTML='';
+  document.getElementById('matchScore').textContent='الأخطاء: 0';
+  const pool=[...WORDBANK].sort(()=>Math.random()-.5).slice(0,6);
+  matchPairs=pool;
+  matchArItems=[...pool].sort(()=>Math.random()-.5);
+  matchTrItems=[...pool].sort(()=>Math.random()-.5);
+  renderMatch();
+}
+
+function renderMatch(){
+  const arCol=document.getElementById('matchAr');
+  const trCol=document.getElementById('matchTr');
+  arCol.innerHTML='';trCol.innerHTML='';
+  matchArItems.forEach((p,i)=>{
+    const div=document.createElement('div');
+    div.className='match-item';
+    div.textContent=p.ar;
+    div.dataset.key=p.ar;
+    div.dataset.type='ar';
+    div.addEventListener('click',()=>onMatchClick(div));
+    arCol.appendChild(div);
+  });
+  matchTrItems.forEach((p,i)=>{
+    const div=document.createElement('div');
+    div.className='match-item en';
+    div.textContent=p.tr;
+    div.dataset.key=p.ar;
+    div.dataset.type='tr';
+    div.addEventListener('click',()=>onMatchClick(div));
+    trCol.appendChild(div);
+  });
+}
+
+function onMatchClick(el){
+  if(el.classList.contains('correct'))return;
+  if(matchSelected===null){
+    matchSelected=el;
+    el.classList.add('selected');
+  } else {
+    if(matchSelected===el){el.classList.remove('selected');matchSelected=null;return;}
+    if(matchSelected.dataset.key===el.dataset.key&&matchSelected.dataset.type!==el.dataset.type){
+      matchSelected.classList.remove('selected');
+      matchSelected.classList.add('correct');
+      el.classList.add('correct');
+      matchSelected=null;
+      const done=document.querySelectorAll('.match-item.correct').length;
+      if(done===matchPairs.length*2){
+        const stars=Math.max(1,3-Math.floor(matchErrors/2));
+        let s='';for(let i=0;i<stars;i++)s+='⭐';
+        document.getElementById('matchStars').innerHTML=`<span style="animation:bounceIn .5s ease">${s}</span>`;
+        setTimeout(newMatchRound,1600);
+      }
+    } else {
+      matchErrors++;
+      document.getElementById('matchScore').textContent='الأخطاء: '+matchErrors;
+      el.classList.add('wrong');
+      matchSelected.classList.add('wrong');
+      setTimeout(()=>{el.classList.remove('wrong');matchSelected.classList.remove('wrong','selected');matchSelected=null;},600);
+    }
+  }
+}
+newMatchRound();
+
+// ===================== FILL GAME =====================
+let fillRound=1,fillQs=[],fillIdx=0,fillScore=0,fillAnswered=[];
+
+function newFillRound(){
+  fillRound++;
+  fillIdx=0;fillScore=0;fillAnswered=[];
+  fillQs=[...FILL_BANK].sort(()=>Math.random()-.5).slice(0,5);
+  renderFill();
+}
+
+function initFill(){
+  fillIdx=0;fillScore=0;fillAnswered=[];
+  fillQs=[...FILL_BANK].sort(()=>Math.random()-.5).slice(0,5);
+  renderFill();
+}
+
+function renderFill(){
+  const body=document.getElementById('fillBody');
+  body.innerHTML='';
+  const q=fillQs[fillIdx];
+  if(!q)return showFillScore();
+  const opts=[q.blank,...q.wrong].sort(()=>Math.random()-.5);
+  const div=document.createElement('div');
+  div.className='fill-q';
+  div.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+      <span style="font-size:.8rem;font-family:Poppins,sans-serif;color:var(--sub)">السؤال ${fillIdx+1} / 5</span>
+      <span style="font-size:.8rem;color:var(--c3)">النقاط: ${fillScore}</span>
+    </div>
+    <div class="q-text" dir="rtl">${q.q.replace('___','<span style="color:var(--c5);font-weight:700">___</span>')}</div>
+    <div class="hint en">💡 ${q.hint}</div>
+    <div class="options" id="fillOpts"></div>`;
+  body.appendChild(div);
+  const optsEl=document.getElementById('fillOpts');
+  opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';
+    btn.textContent=o;
+    btn.addEventListener('click',()=>{
+      optsEl.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+      if(o===q.blank){
+        btn.classList.add('correct');
+        fillScore++;
+        setTimeout(()=>{fillIdx++;renderFill();},900);
+      } else {
+        btn.classList.add('wrong');
+        optsEl.querySelectorAll('.opt-btn').forEach(b=>{if(b.textContent===q.blank)b.classList.add('correct');});
+        setTimeout(()=>{fillIdx++;renderFill();},1100);
+      }
+    });
+    optsEl.appendChild(btn);
+  });
+}
+
+function showFillScore(){
+  const body=document.getElementById('fillBody');
+  const pct=Math.round((fillScore/5)*100);
+  body.innerHTML=`<div class="fill-score">
+    <div class="big-num">${fillScore}/5</div>
+    <div style="font-size:1.5rem;margin:.5rem 0">${pct>=80?'🎉':'💪'}</div>
+    <div style="font-family:Poppins,sans-serif;color:var(--sub);margin-bottom:1.5rem">${pct}% — ${pct===100?'ممتاز! Mükemmel!':pct>=60?'جيد! İyi!':'حاول مجدداً! Tekrar dene!'}</div>
+    <button class="btn btn-primary" onclick="newFillRound()">🎲 جولة جديدة</button>
+  </div>`;
+}
+initFill();
+
+// ===================== INTERSECTION OBSERVER =====================
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
+},{threshold:.1});
+document.querySelectorAll('.sent-card,.qa-card,.dline').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .5s,transform .5s';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
